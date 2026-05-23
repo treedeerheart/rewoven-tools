@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liminal Village — Prosperity Model</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f4f0;color:#1a1a18;min-height:100vh}
+.page-header{background:#1a1a18;color:#f5f4f0;padding:2rem;margin-bottom:0}
+.page-header-inner{max-width:900px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.page-title{font-size:26px;font-weight:500;letter-spacing:-.01em;margin-bottom:4px}
+.page-tagline{font-size:14px;color:#a0a09a;line-height:1.5}
+.page-badge{background:#2a2a26;border:1px solid #3a3a36;border-radius:8px;padding:.5rem .875rem;font-size:12px;color:#a0a09a;white-space:nowrap;text-align:right}
+.page-badge strong{color:#f5f4f0;display:block;font-size:14px;margin-bottom:2px}
+.container{max-width:900px;margin:0 auto;padding:2rem 1rem}
+.opex-note{background:#faeeda;border:1px solid #ef9f27;border-radius:10px;padding:.75rem 1rem;font-size:13px;color:#633806;margin-bottom:1.5rem}
+.tabs{display:flex;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap}
+.tab{padding:7px 16px;border:1px solid #ccc;border-radius:8px;font-size:13px;cursor:pointer;background:#fff;color:#6b6b67;transition:all .15s}
+.tab.active{background:#f0eeea;color:#1a1a18;border-color:#888}
+.info-box{background:#e6f1fb;border:1px solid #85b7eb;border-radius:10px;padding:.75rem 1rem;font-size:13px;color:#0c447c;margin-bottom:1.5rem}
+.custom-card{background:#fff;border:1px solid #e0ded8;border-radius:12px;padding:1.25rem;margin-bottom:1.5rem;display:none}
+.custom-card.visible{display:block}
+.slider-row{display:flex;align-items:center;gap:12px;margin-bottom:.625rem}
+.slider-row label{font-size:13px;color:#6b6b67;min-width:180px}
+.slider-row input[type=range]{flex:1;accent-color:#1d9e75}
+.slider-val{font-size:13px;font-weight:500;min-width:70px;text-align:right}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:1.5rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.5rem}
+.card{background:#fff;border:1px solid #e0ded8;border-radius:12px;padding:1.25rem}
+.card-title{font-size:12px;font-weight:500;color:#6b6b67;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.875rem}
+.pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:6px;font-weight:500;margin-bottom:.75rem}
+.pill-green{background:#e1f5ee;color:#085041}
+.pill-blue{background:#e6f1fb;color:#0c447c}
+.pill-amber{background:#faeeda;color:#633806}
+.big-num{font-size:24px;font-weight:500;margin-bottom:2px}
+.small-label{font-size:12px;color:#6b6b67;margin-bottom:.5rem}
+.surplus-line{font-size:14px;font-weight:500;margin-bottom:6px}
+.bar-wrap{height:8px;background:#f0eeea;border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width .35s}
+.green{color:#0f6e56}.red{color:#a32d2d}.gray{color:#6b6b67}
+.divider{height:1px;background:#f0eeea;margin:.875rem 0}
+.row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;font-size:14px}
+.row-label{color:#6b6b67}
+.row-val{font-weight:500}
+.zones{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.5rem}
+.zone{border-radius:10px;padding:.75rem;border:1px solid transparent;transition:border .2s}
+.zone.current{border-width:2px}
+.zone-name{font-size:12px;font-weight:500;margin-bottom:2px}
+.zone-range{font-size:11px;opacity:.75;margin-bottom:4px}
+.zone-desc{font-size:11px;line-height:1.4;opacity:.8}
+.zone-here{font-size:10px;font-weight:600;margin-top:5px}
+.result-box{border-radius:10px;padding:.875rem 1rem;font-size:13px;line-height:1.5;margin-bottom:1.5rem;border:1px solid}
+.result-green{background:#eaf3de;border-color:#97c459;color:#27500a}
+.result-amber{background:#e6f1fb;border-color:#85b7eb;color:#0c447c}
+.result-red{background:#fcebeb;border-color:#f09595;color:#791f1f}
+table{width:100%;font-size:13px;border-collapse:collapse}
+th{text-align:left;color:#6b6b67;font-weight:500;padding:5px 0;border-bottom:1px solid #e0ded8}
+td{padding:6px 0;border-bottom:1px solid #f0eeea;vertical-align:top}
+td:nth-child(3),td:nth-child(4){text-align:right}
+th:nth-child(3),th:nth-child(4){text-align:right}
+.metric{background:#f5f4f0;border-radius:8px;padding:.875rem 1rem}
+.metric-label{font-size:12px;color:#6b6b67;margin-bottom:4px}
+.metric-val{font-size:20px;font-weight:500}
+.metric-sub{font-size:12px;color:#888;margin-top:3px}
+.grid3m{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.5rem}
+footer{text-align:center;font-size:12px;color:#aaa;margin-top:2rem;padding-top:1rem;border-top:1px solid #e0ded8}
+@media(max-width:600px){
+  .grid3,.grid2,.zones,.grid3m{grid-template-columns:1fr}
+  .slider-row label{min-width:120px}
+  .page-header-inner{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div>
+      <div class="page-title">Liminal Village</div>
+      <div class="page-tagline">Prosperity Model · How does the place sustain itself,<br>pay its stewards, and grow toward the next hub?</div>
+    </div>
+    <div class="page-badge">
+      <strong>€6,000 / month</strong>
+      operating cost · steward livelihood included
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<div class="opex-note" style="margin-top:1.5rem">
+  <strong>Opex already includes steward livelihood (€1,500).</strong> Break-even = place sustained + stewards paid. Everything above €6,000 is investable surplus for capital, reserves, and hub activation.
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="setMode('high',this)">High mode</button>
+  <button class="tab" onclick="setMode('medium',this)">Medium mode</button>
+  <button class="tab" onclick="setMode('low',this)">Low mode</button>
+  <button class="tab" onclick="setMode('custom',this)">Custom ↗</button>
+</div>
+
+<div class="info-box" id="desc-box"></div>
+
+<div class="custom-card" id="custom-card">
+  <div class="card-title" style="margin-bottom:1rem">Adjust the levers</div>
+  <div class="slider-row"><label>Active days / month</label><input type="range" min="5" max="30" step="1" id="sl-days" oninput="syncCustom()"><span class="slider-val" id="v-days"></span></div>
+  <div class="slider-row"><label>Avg nerds on site</label><input type="range" min="0" max="12" step="1" id="sl-people" oninput="syncCustom()"><span class="slider-val" id="v-people"></span></div>
+  <div class="slider-row"><label>Club members</label><input type="range" min="0" max="100" step="1" id="sl-members" oninput="syncCustom()"><span class="slider-val" id="v-members"></span></div>
+  <div class="slider-row"><label>Wannabe nights / month</label><input type="range" min="0" max="60" step="1" id="sl-wannabe" oninput="syncCustom()"><span class="slider-val" id="v-wannabe"></span></div>
+  <div class="slider-row"><label>Nerd night rate (€)</label><input type="range" min="20" max="60" step="5" id="sl-nrate" oninput="syncCustom()"><span class="slider-val" id="v-nrate"></span></div>
+  <div class="slider-row"><label>Wannabe night rate (€)</label><input type="range" min="60" max="250" step="10" id="sl-wrate" oninput="syncCustom()"><span class="slider-val" id="v-wrate"></span></div>
+</div>
+
+<div class="grid3" id="model-cards"></div>
+<div class="zones" id="zones"></div>
+<div id="result-box"></div>
+
+<div class="grid2">
+  <div class="card" id="breakdown"></div>
+  <div class="card" id="surplus-alloc"></div>
+</div>
+
+<div class="card" style="margin-bottom:1.5rem">
+  <div class="card-title">Minimum viable combinations</div>
+  <table>
+    <thead><tr><th>Mix</th><th>How</th><th>Revenue</th><th>vs opex</th></tr></thead>
+    <tbody id="combos-body"></tbody>
+  </table>
+</div>
+
+<div class="grid3m" id="win-metrics"></div>
+
+<footer>Liminal Village Prosperity Model · ReWoven · May 2026 · No internet required</footer>
+</div>
+
+<script>
+const OPEX=6000,FOOD=20,HUB_COST=15000;
+const MODES={
+  high:{days:25,people:9,members:0,wannabe:4,nrate:30,wrate:110,
+    desc:'25 active days · 9 nerds avg · 4 wannabe nights. Peak season, events running, full energy.'},
+  medium:{days:18,people:5,members:0,wannabe:2,nrate:30,wrate:110,
+    desc:'18 active days · 5 nerds avg · 2 wannabe nights. Steady rhythm, some quiet gaps.'},
+  low:{days:10,people:3,members:0,wannabe:0,nrate:30,wrate:110,
+    desc:'10 active days · 3 nerds avg · no wannabes. Minimal stewardship. Near the failure boundary.'},
+  custom:{days:20,people:5,members:20,wannabe:4,nrate:30,wrate:110,
+    desc:'Custom — adjust the sliders above.'}
+};
+let mode='high';
+let s=Object.assign({},MODES.high);
+function fmt(n){return'€'+Math.round(n).toLocaleString()}
+function fmtp(n){return(n>=0?'+':'')+fmt(n)}
+function cc(n){return n>0?'green':n<0?'red':'gray'}
+function bar(v){const p=Math.min(100,Math.max(0,Math.round(Math.abs(v)/OPEX/1.2*100)));const c=v>0?'#1d9e75':'#e24b4a';return`<div class="bar-wrap"><div class="bar-fill" style="width:${p}%;background:${c}"></div></div>`}
+function calc(s){
+  const club=s.members*100,nights=s.people*s.days*s.nrate,
+        wannabe=s.wannabe*s.wrate,food=(s.people*s.days+s.wannabe)*FOOD,
+        total=club+nights+wannabe+food,surplus=total-OPEX;
+  return{club,nights,wannabe,food,total,surplus};
+}
+function render(){
+  const r=calc(s);
+  document.getElementById('desc-box').textContent=s.desc;
+  const models=[
+    {name:'Club only',pill:'pill-green',rev:s.members*100,sur:s.members*100-OPEX,detail:`${s.members} members × €100/mo`},
+    {name:'Per night',pill:'pill-blue',rev:r.nights+r.wannabe,sur:r.nights+r.wannabe-OPEX,detail:`${s.people*s.days} nerd nights + ${s.wannabe} wannabe nights`},
+    {name:'Full hybrid',pill:'pill-amber',rev:r.total,sur:r.surplus,detail:'All streams combined incl. food'}
+  ];
+  document.getElementById('model-cards').innerHTML=models.map(m=>`<div class="card"><span class="pill ${m.pill}">${m.name}</span><div class="big-num">${fmt(m.rev)}</div><div class="small-label">${m.detail}</div><div class="surplus-line ${cc(m.sur)}">${fmtp(m.sur)} vs opex</div>${bar(m.sur)}</div>`).join('');
+  const zones=[
+    {label:'Failure',range:'below €0',bg:'#fcebeb',bc:'#e24b4a',col:'#a32d2d',desc:'Cannot cover costs. Stewards not fully paid.'},
+    {label:'Break-even',range:'€0 – €500',bg:'#faeeda',bc:'#ef9f27',col:'#633806',desc:'Sustained. Stewards paid. No investment margin.'},
+    {label:'Healthy',range:'€500 – €2,000',bg:'#eaf3de',bc:'#63991a',col:'#27500a',desc:'Surplus for capital and reserve building.'},
+    {label:'Abundant',range:'above €2,000',bg:'#e6f1fb',bc:'#378add',col:'#0c447c',desc:'Hub activation fund compounding. Win condition.'}
+  ];
+  const zi=r.surplus<0?0:r.surplus<500?1:r.surplus<2000?2:3;
+  document.getElementById('zones').innerHTML=zones.map((z,i)=>`<div class="zone ${i===zi?'current':''}" style="background:${z.bg};border-color:${i===zi?z.bc:'transparent'}"><div class="zone-name" style="color:${z.col}">${z.label}</div><div class="zone-range" style="color:${z.col}">${z.range}</div><div class="zone-desc" style="color:${z.col}">${z.desc}</div>${i===zi?`<div class="zone-here" style="color:${z.col}">← you are here</div>`:''}</div>`).join('');
+  const surplus=r.surplus;
+  let rb='';
+  if(surplus>=2000) rb=`<div class="result-box result-green"><strong>Abundant zone — surplus of ${fmt(surplus)}/month.</strong> Stewards paid, place sustained, capital compounding. Hub activation fund building. This is the win condition.</div>`;
+  else if(surplus>=500) rb=`<div class="result-box result-green"><strong>Healthy zone — surplus of ${fmt(surplus)}/month.</strong> Everything covered with margin. Increase club members or wannabe bookings to reach abundant.</div>`;
+  else if(surplus>=0) rb=`<div class="result-box result-amber"><strong>Break-even — ${fmt(surplus)} margin.</strong> Stewards paid, place sustained — but no buffer. One repair or quiet month tips into deficit.</div>`;
+  else rb=`<div class="result-box result-red"><strong>Deficit of ${fmt(-surplus)}/month.</strong> Cannot cover operating costs including steward livelihood. Close the gap with more club members, events, or higher wannabe pricing.</div>`;
+  document.getElementById('result-box').innerHTML=rb;
+  document.getElementById('breakdown').innerHTML=`<div class="card-title">Revenue breakdown</div><div class="row"><span class="row-label">Club dues (${s.members} members)</span><span class="row-val">${fmt(r.club)}</span></div><div class="row"><span class="row-label">Nerd nights (${s.people*s.days} × €${s.nrate})</span><span class="row-val">${fmt(r.nights)}</span></div><div class="row"><span class="row-label">Wannabe nights (${s.wannabe} × €${s.wrate})</span><span class="row-val">${fmt(r.wannabe)}</span></div><div class="row"><span class="row-label">Food contributions</span><span class="row-val">${fmt(r.food)}</span></div><div class="divider"></div><div class="row"><span class="row-label">Total revenue</span><span class="row-val">${fmt(r.total)}</span></div><div class="row"><span class="row-label">Opex (incl. €1,500 livelihood)</span><span class="row-val">${fmt(OPEX)}</span></div><div class="divider"></div><div class="row"><span class="row-label" style="font-weight:500">Investable surplus</span><span class="row-val ${cc(surplus)}" style="font-size:16px">${fmtp(surplus)}</span></div>`;
+  const cap=Math.max(0,Math.round(surplus*.5)),res=Math.max(0,Math.round(surplus*.3)),hub=Math.max(0,Math.round(surplus*.2)),mo=hub>0?Math.ceil(HUB_COST/hub):'—';
+  document.getElementById('surplus-alloc').innerHTML=`<div class="card-title">Surplus allocation</div><div class="row"><span class="row-label">Capital investment (50%)</span><span class="row-val">${fmt(cap)}</span></div><div class="row"><span class="row-label">Resilience reserve (30%)</span><span class="row-val">${fmt(res)}</span></div><div class="row"><span class="row-label">Hub activation fund (20%)</span><span class="row-val">${fmt(hub)}</span></div><div class="divider"></div><div style="font-size:13px;color:#6b6b67;line-height:1.6">${hub>0?`Hub fund grows <strong>${fmt(hub)}/mo</strong>. At €15k to activate a second hub: <strong>${mo} months</strong>.`:'Reach break-even first. Every €100 above €6,000 is a step toward the next hub.'}</div>`;
+  const combos=[
+    {desc:'Club only',how:'60 members × €100',rev:6000},
+    {desc:'Nights only (high)',how:'9 ppl × 25d × €30 + food',rev:Math.round(9*25*30+9*25*20)},
+    {desc:'Light club + nights',how:'20 members + 5 ppl × 20d + food',rev:Math.round(2000+5*20*30+5*20*20)},
+    {desc:'Hybrid sweet spot',how:'30 members + 4 ppl × 18d + 5 wannabe + food',rev:Math.round(3000+4*18*30+5*110+4*18*20+5*20)},
+    {desc:'Wannabe-led',how:'10 wannabe nights + 2 ppl × 20d + food',rev:Math.round(10*110+2*20*30+2*20*20+10*20)},
+  ];
+  document.getElementById('combos-body').innerHTML=combos.map(c=>{const sur=c.rev-OPEX;return`<tr><td style="font-weight:500">${c.desc}</td><td style="color:#6b6b67">${c.how}</td><td>${fmt(c.rev)}</td><td class="${cc(sur)}">${fmtp(sur)}</td></tr>`;}).join('');
+  document.getElementById('win-metrics').innerHTML=`<div class="metric"><div class="metric-label">Club-only break-even</div><div class="metric-val">${Math.ceil(OPEX/100)} members</div><div class="metric-sub">at €100/mo · decoupled from occupancy</div></div><div class="metric"><div class="metric-label">Nights-only break-even</div><div class="metric-val">${Math.ceil(OPEX/30)} nights/mo</div><div class="metric-sub">≈ ${Math.ceil(Math.ceil(OPEX/30)/25)} people avg over 25 days</div></div><div class="metric"><div class="metric-label">Hybrid sweet spot</div><div class="metric-val">30 members</div><div class="metric-sub">+ 4 people/night · everything above is surplus</div></div>`;
+  document.getElementById('custom-card').className='custom-card'+(mode==='custom'?' visible':'');
+}
+function setMode(m,el){
+  mode=m;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  s=Object.assign({},MODES[m]);
+  if(m==='custom'){
+    document.getElementById('sl-days').value=s.days;
+    document.getElementById('sl-people').value=s.people;
+    document.getElementById('sl-members').value=s.members;
+    document.getElementById('sl-wannabe').value=s.wannabe;
+    document.getElementById('sl-nrate').value=s.nrate;
+    document.getElementById('sl-wrate').value=s.wrate;
+    updateLabels();
+  }
+  render();
+}
+function updateLabels(){
+  document.getElementById('v-days').textContent=s.days+' days';
+  document.getElementById('v-people').textContent=s.people+' people';
+  document.getElementById('v-members').textContent=s.members;
+  document.getElementById('v-wannabe').textContent=s.wannabe+' nights';
+  document.getElementById('v-nrate').textContent='€'+s.nrate+'/night';
+  document.getElementById('v-wrate').textContent='€'+s.wrate+'/night';
+}
+function syncCustom(){
+  s.days=+document.getElementById('sl-days').value;
+  s.people=+document.getElementById('sl-people').value;
+  s.members=+document.getElementById('sl-members').value;
+  s.wannabe=+document.getElementById('sl-wannabe').value;
+  s.nrate=+document.getElementById('sl-nrate').value;
+  s.wrate=+document.getElementById('sl-wrate').value;
+  s.desc=`${s.people} nerds × ${s.days} days · ${s.members} club members · ${s.wannabe} wannabe nights · €${s.nrate}/nerd · €${s.wrate}/wannabe`;
+  MODES.custom=Object.assign({},s);
+  updateLabels();
+  render();
+}
+render();
+</script>
+</body>
+</html>
